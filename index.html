@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Hearts Theme Website</title>
+    <style>
+      body {
+        margin: 0;
+        padding: 0;
+        font-family: Arial, sans-serif;
+        background: linear-gradient(135deg, #ffe6f0, #ffe0e0);
+        cursor:
+          url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" height="32" width="32"><polygon points="16,0 20,6 26,6 22,10 23,16 16,12 9,16 10,10 6,6 12,6" fill="%ffff69b4"/></svg>')
+            16 16,
+          auto;
+      }
+      header {
+        text-align: center;
+        padding: 20px;
+        background-color: rgba(255, 192, 203, 0.2);
+      }
+      header h1 {
+        font-size: 2.5em;
+        color: #c71585;
+      }
+      p {
+        max-width: 600px;
+        margin: 10px auto;
+        font-size: 1.2em;
+        color: #b22222;
+        text-align: center;
+      }
+      input[type="file"] {
+        padding: 10px;
+        font-size: 1em;
+      }
+      .flower {
+        position: absolute;
+        width: 20px;
+        height: 20px;
+        opacity: 0.8;
+        pointer-events: none;
+        /* Add floating animation */
+        animation:
+          float 4s infinite ease-in-out,
+          fluctuate 2s infinite alternate ease-in-out;
+      }
+      .flower.small {
+        width: 15px;
+        height: 15px;
+      }
+      .flower.medium {
+        width: 20px;
+        height: 20px;
+      }
+      .flower.large {
+        width: 25px;
+        height: 25px;
+      }
+      /* Fluctuate animation to make flowers sway side to side */
+      @keyframes fluctuate {
+        from {
+          transform: translateX(0);
+        }
+        to {
+          transform: translateX(5px);
+        }
+      }
+      /* Optional: add a floating animation */
+      @keyframes float {
+        0% {
+          transform: translateY(0);
+        }
+        50% {
+          transform: translateY(-10px);
+        }
+        100% {
+          transform: translateY(0);
+        }
+      }
+      /* Updated CSS for the image size */
+      #image {
+        display: block;
+        max-width: 600px; /* limits the maximum width */
+        width: 100%; /* makes it responsive within container */
+        height: auto; /* maintains aspect ratio */
+        margin: 10px auto;
+        border: 3px solid #ff69b4;
+        border-radius: 10px;
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <h1>FOR MY WIFEY</h1>
+    </header>
+    <p>
+      Hi Asawa ko, Happy Anniversary (Pero monthsary palang talaga AHHAHAHA).
+      Remember that you're always be loved by me. May we succeed in life so that
+      ahaayyy can't wait talaga.. I SUPER LOVE YOU! Galingan natin mahal, tiis
+      lang! Alagai permi sarili mo malayo pa ako e haysttt. I LOVE YOU!! I MISS
+      YOU!
+    </p>
+    <div class="image-container">
+      <img src="IMG_20260719_152133.jpg" alt="Couple Picture" id="image" />
+    </div>
+    <div id="canvasContainer"></div>
+    <script>
+      const container = document.getElementById("canvasContainer");
+
+      function createFlower() {
+        const flower = document.createElement("div");
+        flower.className = "flower";
+        const sizes = ["small", "medium", "large"];
+        const sizeClass = sizes[Math.floor(Math.random() * sizes.length)];
+        flower.classList.add(sizeClass);
+        const posX = Math.random() * 100;
+        const posY = Math.random() * 100;
+        flower.style.left = posX + "%";
+        flower.style.top = posY + "%";
+        flower.style.backgroundColor = `hsl(${Math.random() * 20 + 340}, 70%, 70%)`;
+        container.appendChild(flower);
+      }
+
+      const numberOfFlowers = 50;
+      for (let i = 0; i < numberOfFlowers; i++) {
+        createFlower();
+      }
+    </script>
+  </body>
+</html>
